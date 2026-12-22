@@ -1,0 +1,20 @@
+{
+  "name": "drsrmittal-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "mkdir -p out && remotion render src/index.ts Tour out/tour.mp4 --concurrency=6 2>&1 | tr '\\r' '\\n' > out/render.log && ffmpeg -loglevel error -y -i out/tour.mp4 -vf scale=1280:-2 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart -an out/tour_whatsapp.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "@remotion/media": "4.0.550",
+    "@remotion/transitions": "4.0.550",
+    "@types/react": "19.3.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "typescript": "5.9.3"
+  }
+}

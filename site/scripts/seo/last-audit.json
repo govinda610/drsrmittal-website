@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-19T20:04:05.841Z",
+ "pages": 49,
+ "issues": [
+  {
+   "level": "warn",
+   "page": "/visits/desk/",
+   "msg": "title only 4 chars"
+  },
+  {
+   "level": "warn",
+   "page": "/visits/desk/",
+   "msg": "description only 43 chars"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+# robots.txt for https://drsrmittal.com
+# Policy: free educational site. Search crawlers and user-triggered AI fetchers are welcome.
+# Training crawlers follow the AI_TRAINING setting used when this file was generated: Allow
+# (Google-Extended and GPTBot/ClaudeBot do NOT affect Google Search, AI Overviews or ChatGPT/Claude search.)
+
+User-agent: Googlebot
+Allow: /
+Disallow: /proto/
+Disallow: /review/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /proto/
+Disallow: /review/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /proto/
+Disallow: /review/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /proto/
+Disallow: /review/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /proto/
+Disallow: /review/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /proto/
+Disallow: /review/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /proto/
+Disallow: /review/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /proto/
+Disallow: /review/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /proto/
+Disallow: /review/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /proto/
+Disallow: /review/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /proto/
+Disallow: /review/
+
+User-agent: CCBot
+Allow: /
+Disallow: /proto/
+Disallow: /review/
+
+User-agent: *
+Disallow: /proto/
+Disallow: /review/
+Allow: /
+
+Sitemap: https://drsrmittal.com/sitemap-index.xml

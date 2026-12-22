@@ -1,0 +1,32 @@
+---
+import Site from "../../layouts/Site.astro";
+import "../../components/p1/sections.css";
+import "../../styles/reader.css";
+import "../../styles/heart.css";
+import HeartPlayground from "../../components/heart/HeartPlayground.tsx";
+---
+<Site title="Heart Playground — a 3D heart to explore and cut open" description="A free 3D heart you can turn, zoom, cut open and label. Block the right coronary artery and watch what happens to the heart, the ECG and the blood pressure, minute by minute." active="heart" crumbs={[{ name: "Heart Playground", path: "/heart/" }]}>
+  <div class="wrap hp">
+    <header class="hp-head">
+      <p class="kicker">Heart Playground</p>
+      <h1>Hold a heart. Cut it open. Break it, and watch.</h1>
+      <p class="hp-sub">Turn it with a finger, zoom with a pinch or the + button, tap any part to read about it. Cut across the ventricles to look inside. Block an artery and the clock starts: see what fails, in what order, and what happens when the artery is opened again.</p>
+    </header>
+    <div class="lab-grid hp-grid">
+      <div class="hp-box-wrap"><HeartPlayground client:only="react" /></div>
+      <aside class="lab-side">
+        <div id="slice-panel"></div>
+        <section class="hp-next">
+          <h2>Coming to the playground</h2>
+          <ul>
+                        <li><b>More ways to break it</b>: the left anterior descending artery, AV block, atrial fibrillation, a narrow or leaking valve, fluid around the heart.</li>
+            <li><b>A conduction system</b>: the sinus node, AV node and bundles drawn into the heart.</li>
+            <li><b>Fix it</b>: a stent, a pacemaker, a new valve.</li>
+            <li><b>Measure it</b>: echo views and pressures, beside the ECG.</li>
+          </ul>
+          <a class="more-link" href="/lessons/right-ventricular-infarction/">Learn the physiology in Lesson 1 →</a>
+        </section>
+      </aside>
+    </div>
+  </div>
+</Site>

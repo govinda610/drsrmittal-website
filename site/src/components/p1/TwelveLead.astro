@@ -1,0 +1,33 @@
+---
+// Standard 12-lead layout: 3 rows x 4 columns (2.5 s each) + lead II rhythm strip. Each lead is a door into the site.
+const cells = [
+  { lead: "I", t: "His life", s: "From Ajmer to Rashtrapati Bhavan", href: "/about/" },
+  { lead: "aVR", t: "Honours", s: "Dr. B.C. Roy National Award, 2005", href: "/about/#hon-h" },
+  { lead: "V1", t: "Research", s: "470+ papers: the ECG, exercise testing, echo, the heart and lungs", href: "/research/" },
+  { lead: "V4", t: "Books", s: "Insights into Electrocardiograms, Springer 2023", href: "/books/" },
+  { lead: "II", t: "Where he consults", s: "Saket Hospital, Jaipur, and visits to Ajmer", href: "/visits/" },
+  { lead: "aVL", t: "Exercise ECG", s: "His next book, in preparation", href: "/books/" },
+  { lead: "V2", t: "Cardiology Lessons", s: "Free, in his own words and diagrams", href: "/lessons/" },
+  { lead: "V5", t: "Heart Playground", s: "Hold a heart, cut it, block an artery", href: "/heart/" },
+  { lead: "III", t: "Lesson 1", s: "Right ventricular infarction", href: "/lessons/right-ventricular-infarction/" },
+  { lead: "aVF", t: "Lesson 2", s: "Heart rate response to exercise", href: "/lessons/exercise-heart-rate-response/" },
+  { lead: "V3", t: "Lesson 3", s: "ST elevation during exercise", href: "/lessons/st-elevation-during-exercise/" },
+  { lead: "V6", t: "Lesson 4", s: "The U wave during exercise", href: "/lessons/the-u-wave/" },
+];
+---
+<div class="g12-head wrap" aria-hidden="false">
+  <h2 id="tl-h">His work, in twelve leads.</h2>
+  <p>Twelve views of one heart, from a real recording. Each lead opens one part of his work.</p>
+</div>
+<div class="index-pin">
+  <canvas id="index-canvas" aria-hidden="true"></canvas>
+<nav class="g12" id="g12" aria-labelledby="tl-h">
+  {cells.map((c, i) => (
+    <a class="cell" href={c.href} data-i={i} style={`--d:${i}`}>
+      <span class="lead mono">{c.lead}</span>
+      <span class="ct">{c.t}</span><span class="cs">{c.s}</span>
+    </a>
+  ))}
+  <a class="cell rhythm" href="#lessons" data-i="12"><span class="lead mono">II</span><span class="cs">Rhythm strip · real recording · ECG: PTB-XL, PhysioNet</span></a>
+</nav>
+</div>

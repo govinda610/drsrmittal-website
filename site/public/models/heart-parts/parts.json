@@ -1,0 +1,534 @@
+[
+  {
+    "name": "Right atrium",
+    "group": "chamber",
+    "fma_id": "FMA7096",
+    "triangles": 37640,
+    "derived": false,
+    "bbox": [
+      [
+        -10.38,
+        -45.89,
+        -29.35
+      ],
+      [
+        55.42,
+        50.53,
+        40.85
+      ]
+    ]
+  },
+  {
+    "name": "Left atrium",
+    "group": "chamber",
+    "fma_id": "FMA7097",
+    "triangles": 21216,
+    "derived": false,
+    "bbox": [
+      [
+        -44.12,
+        -29.54,
+        -51.62
+      ],
+      [
+        42.0,
+        43.43,
+        29.36
+      ]
+    ]
+  },
+  {
+    "name": "Right ventricle",
+    "group": "chamber",
+    "fma_id": "FMA7098",
+    "triangles": 25586,
+    "derived": false,
+    "bbox": [
+      [
+        -33.55,
+        -50.53,
+        -8.22
+      ],
+      [
+        40.2,
+        36.3,
+        51.62
+      ]
+    ]
+  },
+  {
+    "name": "Left ventricle",
+    "group": "chamber",
+    "fma_id": "FMA7101",
+    "triangles": 16846,
+    "derived": false,
+    "bbox": [
+      [
+        -55.42,
+        -44.9,
+        -36.35
+      ],
+      [
+        13.45,
+        26.11,
+        38.24
+      ]
+    ]
+  },
+  {
+    "name": "Tricuspid valve",
+    "group": "valve",
+    "fma_id": "FMA7234",
+    "triangles": 17612,
+    "derived": false,
+    "bbox": [
+      [
+        -10.38,
+        -40.33,
+        -8.22
+      ],
+      [
+        40.2,
+        7.51,
+        34.52
+      ]
+    ]
+  },
+  {
+    "name": "Mitral valve",
+    "group": "valve",
+    "fma_id": "FMA7235",
+    "triangles": 12608,
+    "derived": false,
+    "bbox": [
+      [
+        -43.74,
+        -29.37,
+        -36.35
+      ],
+      [
+        13.45,
+        26.11,
+        19.83
+      ]
+    ]
+  },
+  {
+    "name": "Aortic valve",
+    "group": "valve",
+    "fma_id": "FMA7236",
+    "triangles": 2150,
+    "derived": false,
+    "bbox": [
+      [
+        -13.27,
+        4.44,
+        -16.97
+      ],
+      [
+        13.45,
+        26.11,
+        10.65
+      ]
+    ]
+  },
+  {
+    "name": "Pulmonary valve",
+    "group": "valve",
+    "fma_id": "FMA7246",
+    "triangles": 3638,
+    "derived": false,
+    "bbox": [
+      [
+        -21.8,
+        15.93,
+        5.81
+      ],
+      [
+        10.35,
+        36.3,
+        37.79
+      ]
+    ]
+  },
+  {
+    "name": "Ascending aorta",
+    "group": "vessel",
+    "fma_id": "FMA3736",
+    "triangles": 396,
+    "derived": false,
+    "bbox": [
+      [
+        -9.82,
+        5.09,
+        -15.13
+      ],
+      [
+        25.94,
+        52.93,
+        15.64
+      ]
+    ]
+  },
+  {
+    "name": "Aortic arch",
+    "group": "vessel",
+    "fma_id": "FMA3768",
+    "triangles": 670,
+    "derived": false,
+    "bbox": [
+      [
+        -15.72,
+        52.93,
+        -71.95
+      ],
+      [
+        25.95,
+        88.12,
+        15.37
+      ]
+    ]
+  },
+  {
+    "name": "Pulmonary trunk",
+    "group": "vessel",
+    "fma_id": "FMA8612",
+    "triangles": 1302,
+    "derived": false,
+    "bbox": [
+      [
+        -22.96,
+        27.53,
+        -5.28
+      ],
+      [
+        7.84,
+        64.64,
+        37.07
+      ]
+    ]
+  },
+  {
+    "name": "Superior vena cava",
+    "group": "vessel",
+    "fma_id": "FMA4720",
+    "triangles": 598,
+    "derived": false,
+    "bbox": [
+      [
+        23.23,
+        45.84,
+        -18.21
+      ],
+      [
+        45.75,
+        80.84,
+        5.48
+      ]
+    ]
+  },
+  {
+    "name": "Inferior vena cava",
+    "group": "vessel",
+    "fma_id": "FMA10951",
+    "triangles": 1043,
+    "derived": false,
+    "bbox": [
+      [
+        23.09,
+        -121.93,
+        -18.24
+      ],
+      [
+        45.94,
+        -38.44,
+        4.74
+      ]
+    ]
+  },
+  {
+    "name": "Right superior pulmonary vein",
+    "group": "vessel",
+    "fma_id": "FMA49914",
+    "triangles": 5899,
+    "derived": false,
+    "bbox": [
+      [
+        33.13,
+        -36.65,
+        -63.09
+      ],
+      [
+        124.35,
+        115.14,
+        47.25
+      ]
+    ]
+  },
+  {
+    "name": "Right inferior pulmonary vein",
+    "group": "vessel",
+    "fma_id": "FMA49911",
+    "triangles": 3753,
+    "derived": false,
+    "bbox": [
+      [
+        25.4,
+        -87.64,
+        -89.85
+      ],
+      [
+        120.08,
+        18.23,
+        -32.77
+      ]
+    ]
+  },
+  {
+    "name": "Left superior pulmonary vein",
+    "group": "vessel",
+    "fma_id": "FMA49916",
+    "triangles": 6629,
+    "derived": false,
+    "bbox": [
+      [
+        -76.03,
+        -54.46,
+        -96.42
+      ],
+      [
+        -8.0,
+        122.84,
+        36.17
+      ]
+    ]
+  },
+  {
+    "name": "Left inferior pulmonary vein",
+    "group": "vessel",
+    "fma_id": "FMA49913",
+    "triangles": 3899,
+    "derived": false,
+    "bbox": [
+      [
+        -100.19,
+        -84.18,
+        -86.81
+      ],
+      [
+        -13.73,
+        7.39,
+        11.93
+      ]
+    ]
+  },
+  {
+    "name": "Right coronary artery",
+    "group": "coronary",
+    "fma_id": "FMA50039",
+    "triangles": 9362,
+    "derived": false,
+    "bbox": [
+      [
+        -54.47,
+        -53.4,
+        -33.16
+      ],
+      [
+        40.87,
+        32.1,
+        54.72
+      ]
+    ]
+  },
+  {
+    "name": "Left coronary artery",
+    "group": "coronary",
+    "fma_id": "FMA50040",
+    "triangles": 6616,
+    "derived": false,
+    "bbox": [
+      [
+        -60.27,
+        -49.52,
+        -4.49
+      ],
+      [
+        -4.27,
+        31.85,
+        50.97
+      ]
+    ]
+  },
+  {
+    "name": "LAD",
+    "group": "coronary",
+    "fma_id": "FMA74912",
+    "triangles": 3032,
+    "derived": false,
+    "bbox": [
+      [
+        -44.72,
+        -49.43,
+        -1.72
+      ],
+      [
+        -14.17,
+        28.65,
+        46.21
+      ]
+    ]
+  },
+  {
+    "name": "Circumflex artery",
+    "group": "coronary",
+    "fma_id": "FMA3895",
+    "triangles": 3018,
+    "derived": false,
+    "bbox": [
+      [
+        -57.71,
+        -41.15,
+        -34.81
+      ],
+      [
+        -15.24,
+        27.34,
+        21.05
+      ]
+    ]
+  },
+  {
+    "name": "Marginal branch (RCA)",
+    "group": "coronary",
+    "fma_id": "FMA3818",
+    "triangles": 1802,
+    "derived": false,
+    "bbox": [
+      [
+        -16.6,
+        -34.59,
+        36.79
+      ],
+      [
+        33.41,
+        -8.86,
+        52.17
+      ]
+    ]
+  },
+  {
+    "name": "PDA",
+    "group": "coronary",
+    "fma_id": "FMA3840",
+    "triangles": 3518,
+    "derived": false,
+    "bbox": [
+      [
+        -47.76,
+        -54.05,
+        -4.21
+      ],
+      [
+        20.02,
+        -37.57,
+        34.08
+      ]
+    ]
+  },
+  {
+    "name": "Coronary sinus",
+    "group": "vein",
+    "fma_id": "FMA4706",
+    "triangles": 624,
+    "derived": false,
+    "bbox": [
+      [
+        -24.15,
+        -31.47,
+        -40.69
+      ],
+      [
+        24.64,
+        -12.29,
+        -6.23
+      ]
+    ]
+  },
+  {
+    "name": "Great cardiac vein",
+    "group": "vein",
+    "fma_id": "FMA4707",
+    "triangles": 826,
+    "derived": false,
+    "bbox": [
+      [
+        -29.44,
+        -15.19,
+        -39.87
+      ],
+      [
+        -20.79,
+        24.49,
+        5.08
+      ]
+    ]
+  },
+  {
+    "name": "Middle cardiac vein",
+    "group": "vein",
+    "fma_id": "FMA4713",
+    "triangles": 4628,
+    "derived": false,
+    "bbox": [
+      [
+        -51.48,
+        -54.45,
+        -13.79
+      ],
+      [
+        17.52,
+        -21.58,
+        34.73
+      ]
+    ]
+  },
+  {
+    "name": "Small cardiac vein",
+    "group": "vein",
+    "fma_id": "FMA4714",
+    "triangles": 1462,
+    "derived": false,
+    "bbox": [
+      [
+        13.12,
+        -42.37,
+        -7.44
+      ],
+      [
+        39.96,
+        12.16,
+        38.64
+      ]
+    ]
+  },
+  {
+    "name": "Interventricular septum",
+    "group": "septum",
+    "fma_id": "FMA7133",
+    "triangles": 1082,
+    "derived": true,
+    "bbox": [
+      [
+        -35.19,
+        -42.4,
+        -0.15
+      ],
+      [
+        10.79,
+        30.37,
+        43.13
+      ]
+    ]
+  }
+]

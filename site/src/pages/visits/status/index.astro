@@ -1,0 +1,14 @@
+---
+import Site from "../../../layouts/Site.astro";
+import "../../../styles/visits.css";
+import StatusApp from "../../../components/visits/StatusApp";
+---
+<Site title="Check my visit request" description="Check the status of your request to see Dr. S.R. Mittal in Ajmer, using your reference code." active="visits" noindex crumbs={[{ name: "Visits", path: "/visits/" }, { name: "Check my request", path: "/visits/status/" }]}>
+  <div class="wrap visits">
+    <p class="kicker">Visits</p>
+    <h1>Check my request</h1>
+    <noscript><p class="err">This page needs JavaScript. Please ask a family member to help.</p></noscript>
+    <StatusApp client:only="react" />
+    <p class="mono v-foot"><a href="/visits/">Back to visit dates</a></p>
+  </div>
+</Site>

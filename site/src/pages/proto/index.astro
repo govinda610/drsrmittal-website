@@ -1,0 +1,23 @@
+---
+const protos = [
+  { href: "/", n: "01", name: "Ink on ECG Paper", note: "Light, scientific, editorial. Real tracings write themselves on ECG paper; his pen diagram draws itself and lifts into a 3D ink heart; the home page index is a live 12-lead printout." },
+];
+---
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Prototypes — Dr. S.R. Mittal</title>
+<style>
+  body{margin:0;font:18px/1.55 ui-serif,Georgia,serif;background:#f4f1ec;color:#141414}
+  main{max-width:960px;margin:0 auto;padding:72px 24px}
+  h1{font:700 44px/1.1 ui-serif,Georgia,serif;margin:0 0 8px}
+  p.lead{color:#555;margin:0 0 48px}
+  a.card{display:grid;grid-template-columns:80px 1fr;gap:8px 24px;padding:28px 0;border-top:1px solid #0002;color:inherit;text-decoration:none}
+  a.card:hover h2{color:#c8102e}
+  .n{font:600 14px/1 ui-monospace,monospace;color:#c8102e;padding-top:10px}
+  h2{margin:0;font:600 30px/1.2 ui-serif,Georgia,serif;transition:color .2s}
+  .note{grid-column:2;margin:0;color:#444}
+</style></head>
+<body><main>
+  <h1>Three prototypes</h1>
+  <p class="lead">Open each, scroll through, and press <b>Comment</b> (or the C key) to pin a note anywhere on the page.</p>
+  {protos.map((p) => (<a class="card" href={p.href}><span class="n">{p.n}</span><h2>{p.name}</h2><p class="note">{p.note}</p></a>))}
+</main>{import.meta.env.DEV && <script is:inline src="/review/comments.js" defer></script>}</body></html>

@@ -1,0 +1,7 @@
+---
+import SeoHead from '/src/components/seo/SeoHead.astro';
+import { book, collection, breadcrumbs } from '/src/lib/seo';
+---
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" />
+<SeoHead title="Research library" description="Publications by Dr. S.R. Mittal on right ventricular infarction, exercise ECG, oesophageal ECG, arrhythmias and echocardiography." canonicalPath="/research/" jsonLd={[collection('Research library','/research/','Publications',[{name:'x',path:'/research/'}]), breadcrumbs([{name:'Home',path:'/'},{name:'Research',path:'/research/'}]), book()]} />
+</head><body><h1>Research</h1></body></html>

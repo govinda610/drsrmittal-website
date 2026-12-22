@@ -1,0 +1,93 @@
+---
+import Site from "../../layouts/Site.astro";
+import "../../styles/research.css";
+import { papers, count } from "../../lib/research";
+const P = papers();
+const years = P.map((p) => p.year), y0 = Math.min(...years), y1 = Math.max(...years);
+const perYear = Array.from({ length: y1 - y0 + 1 }, (_, i) => P.filter((p) => p.year === y0 + i).length);
+const maxY = Math.max(...perYear);
+const themes = count(P, (p) => p.theme).map(([name, n]) => {
+  const ps = P.filter((p) => p.theme === name), top = [...ps].sort((a, b) => b.cites - a.cites)[0];
+  return { name, n, from: Math.min(...ps.map((p) => p.year)), to: Math.max(...ps.map((p) => p.year)), top };
+});
+const types = count(P, (p) => p.type), decades = count(P, (p) => `${Math.floor(p.year / 10) * 10}s`).sort();
+const journals = count(P, (p) => p.journal).filter(([j]) => j !== "—").slice(0, 4);
+const totalCites = P.reduce((a, p) => a + p.cites, 0), withAbs = P.filter((p) => p.abstract).length, free = P.filter((p) => p.free).length;
+// rhythm chart: one spike per year, height = papers that year
+const CW = 1200, CH = 150, step = CW / perYear.length;
+const spikes = perYear.map((n, i) => { const x = i * step + step / 2, h = (n / maxY) * (CH - 28);
+  return n ? `L${(x - 3).toFixed(1)} ${CH - 8} L${x.toFixed(1)} ${(CH - 8 - h).toFixed(1)} L${(x + 3).toFixed(1)} ${CH - 2} L${(x + 5).toFixed(1)} ${CH - 8}` : ""; }).join(" ");
+const doiUrl = (d: string) => (d.startsWith("http") ? d : `https://doi.org/${d}`);
+---
+<Site title={`Research — ${P.length} publications of Dr. S.R. Mittal`} description={`All ${P.length} publications of Dr. S.R. Mittal (${y0}–${y1}): right ventricular infarction, exercise ECG, oesophageal ECG, arrhythmia, echocardiography. Search, filter, read abstracts and free full texts.`} active="research" crumbs={[{ name: "Research", path: "/research/" }]}>
+  <div class="wrap rs">
+    <header class="rs-head">
+      <p class="kicker">Research · {y0}–{y1}</p>
+      <h1>Fifty years of looking<br />closely at the heart.</h1>
+      <div class="rs-stats">
+        <span><b>{P.length}</b> publications</span><span><b>{themes.length}</b> themes</span>
+        <span><b>{totalCites}</b> citations recorded</span><span><b>{withAbs}</b> abstracts</span><span><b>{free}</b> free to read</span>
+      </div>
+      <p class="rs-j">His CV lists more than 470 papers. These are the {P.length} we could find and verify online; the rest will be added as they are traced.</p>
+      <p class="rs-j">Most often in {journals.map(([j, n], i) => <>{i ? (i === journals.length - 1 ? " and " : ", ") : ""}<i>{j}</i> ({n})</>)}.</p>
+    </header>
+    <figure class="rs-chart sheet">
+      <svg viewBox={`0 0 ${CW} ${CH}`} preserveAspectRatio="none" role="img" aria-label="Publications per year, drawn as a rhythm strip">
+        <path d={`M0 ${CH - 8} ${spikes} L${CW} ${CH - 8}`} fill="none" stroke="#d1122b" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+      </svg>
+      <div class="rs-years" aria-hidden="true">{[y0, 1980, 1990, 2000, 2010, 2020, y1].map((y) => <span style={`left:${((y - y0 + 0.5) / perYear.length) * 100}%`}>{y}</span>)}</div>
+      <div class="rs-hits">{perYear.map((n, i) => <button title={`${y0 + i}: ${n} paper${n === 1 ? "" : "s"}`} data-year={y0 + i} disabled={!n} style={`left:${(i / perYear.length) * 100}%;width:${100 / perYear.length}%`}><span class="sr-only">{y0 + i}: {n}</span></button>)}</div>
+      <figcaption class="mono">Papers per year, drawn as a rhythm strip. Tap a year to see its papers.</figcaption>
+    </figure>
+    <section class="rs-themes" aria-labelledby="th-h">
+      <h2 id="th-h">Themes</h2>
+      <div class="th-grid">
+        {themes.map((t) => (
+          <article class="th">
+            <p class="th-n">{t.n}</p>
+            <h3>{t.name}</h3>
+            <p class="th-y mono">{t.from === t.to ? t.from : `${t.from}–${t.to}`}</p>
+            {t.top && t.top.cites > 0 && <p class="th-top">Most cited: “{t.top.title}” ({t.top.year})</p>}
+            <div class="th-act">
+              <button class="btn line sm" data-theme={t.name}>Show these papers</button>
+              {t.name === "Right ventricular infarction" && <a class="btn red sm" href="/lessons/right-ventricular-infarction/">Read the lesson</a>}
+            </div>
+          </article>))}
+      </div>
+    </section>
+    <section class="lib" id="library" aria-labelledby="lib-h">
+      <h2 id="lib-h">Every publication</h2>
+      <div class="lib-tools">
+        <label class="lib-search"><span class="sr-only">Search titles, journals and abstracts</span>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+          <input id="rq" type="search" placeholder="Search titles, journals, abstracts…" autocomplete="off" /></label>
+        <label class="sel"><span class="sr-only">Sort</span><select id="rsort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="cited">Most cited</option></select></label>
+      </div>
+      <div class="facets">
+        <div class="fc" role="group" aria-label="Theme"><span class="fc-l">Theme</span>{themes.map((t) => <button data-f="theme" data-v={t.name} aria-pressed="false">{t.name} <i>{t.n}</i></button>)}</div>
+        <div class="fc" role="group" aria-label="Type"><span class="fc-l">Type</span>{types.map(([v, n]) => <button data-f="type" data-v={v} aria-pressed="false">{v} <i>{n}</i></button>)}</div>
+        <div class="fc" role="group" aria-label="Decade"><span class="fc-l">Decade</span>{decades.map(([v, n]) => <button data-f="decade" data-v={v} aria-pressed="false">{v} <i>{n}</i></button>)}
+          <button data-f="free" data-v="1" aria-pressed="false">Free full text <i>{free}</i></button><button data-f="abs" data-v="1" aria-pressed="false">Has abstract <i>{withAbs}</i></button></div>
+      </div>
+      <p class="lib-count" aria-live="polite"><span id="rn"><b>{P.length}</b> publications</span> <button id="rclear" class="linkish" hidden>Clear filters</button></p>
+      <ol class="papers" id="papers">
+        {P.map((p) => (
+          <li class="pp" data-theme={p.theme} data-type={p.type} data-decade={`${Math.floor(p.year / 10) * 10}s`} data-year={p.year} data-cites={p.cites}
+            data-free={p.free ? "1" : ""} data-abs={p.abstract ? "1" : ""} data-text={`${p.title} ${p.journal} ${p.abstract}`.toLowerCase()}>
+            <span class="pp-y">{p.year}</span>
+            <div class="pp-b">
+              <p class="pp-t">{p.doi ? <a href={doiUrl(p.doi)} target="_blank" rel="noopener">{p.title}</a> : p.title}</p>
+              <p class="pp-m"><i>{p.journal}</i>{p.cites > 0 && <span> · cited {p.cites}×</span>} · <span class="pp-th">{p.theme}</span> · {p.type}</p>
+              <div class="pp-links">
+                {p.abstract && <details><summary>Abstract</summary><p>{p.abstract}</p></details>}
+                {p.free && <a href={p.free} target="_blank" rel="noopener">Free full text ↗</a>}
+                {p.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`} target="_blank" rel="noopener">PubMed ↗</a>}
+              </div>
+            </div>
+          </li>))}
+      </ol>
+      <div class="more"><button class="btn solid" id="rmore">Show 25 more</button></div>
+    </section>
+  </div>
+  <script>import "../../components/research/library";</script>
+</Site>

@@ -1,0 +1,31 @@
+@import "./lesson.css";
+.ab-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 60px); align-items: center; padding: 40px 0 20px; }
+.ab-hero h1 { font: 500 clamp(52px, 7vw, 118px)/0.9 var(--serif-display); letter-spacing: -0.04em; margin: 0 0 18px; }
+.ab-lede { font-size: clamp(20px, 1.5vw, 24px); line-height: 1.5; margin: 0 0 22px; max-width: 46ch; }
+.ab-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; margin-bottom: 26px; font-size: 16px; }
+.ab-facts b { display: block; font: 600 28px/1.05 var(--serif-display); color: var(--ecg-deep); }
+.ab-photo { margin: 0; padding: 10px 10px 8px; transform: rotate(-1.2deg); } .ab-photo img { display: block; width: 100%; height: auto; }
+.ab-photo figcaption { font-size: 14px; color: var(--ink-2); padding: 8px 2px 0; } .ab-photo.sm { transform: rotate(1.4deg); margin-top: 28px; max-width: 380px; }
+.ab-sec { margin-top: 80px; } .ab-sec h2 { font: 500 clamp(32px, 3.2vw, 48px)/1 var(--serif-display); letter-spacing: -0.02em; margin: 0 0 20px; }
+.ab-sec.two { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: start; }
+.hon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.hon { background: var(--ink); color: var(--paper); border-radius: 14px; padding: 20px 22px; }
+.hon h3 { font: 600 22px/1.2 var(--serif-display); margin: 0 0 8px; } .hon p { margin: 0 0 8px; font-size: 17px; } .hon .src { font-size: 14px; opacity: .7; margin: 0; }
+.cv-hon { margin-top: 16px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 14px; padding: 14px 20px; }
+.cv-hon summary { cursor: pointer; font: 600 18px var(--serif); min-height: 32px; } .cv-hon ul { columns: 2 320px; margin: 12px 0 4px; padding-left: 1.1em; } .cv-hon li { margin-bottom: 6px; break-inside: avoid; }
+.tl { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--ink); }
+.tl li { display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 0 0 22px 18px; position: relative; }
+.tl li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--ecg); }
+.tl-y { font: 600 20px/1.3 var(--serif-display); color: var(--ecg-deep); } .tl b { font: 600 19px/1.3 var(--serif-display); } .tl p { margin: 4px 0 0; font-size: 16px; color: var(--ink-2); }
+.known { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.known article { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 14px; padding: 20px 22px; }
+.known h3 { font: 600 21px/1.25 var(--serif-display); margin: 0 0 10px; } .known p { margin: 0 0 10px; font-size: 17px; } .known a { font-weight: 600; color: var(--ecg-deep); }
+@media (max-width: 900px) { .ab-hero, .ab-sec.two { grid-template-columns: 1fr; } }
+.bk-hero { display: grid; grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1.3fr); gap: clamp(24px, 5vw, 72px); align-items: center; padding: 40px 0 10px; }
+.bk-hero h1 { font: 500 clamp(40px, 5vw, 80px)/0.95 var(--serif-display); letter-spacing: -0.03em; margin: 0 0 18px; }
+.bk-cover { aspect-ratio: 2 / 3; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 24px; background: #f6efe6; transform: rotate(-2deg); box-shadow: 12px 14px 0 var(--ink); }
+.bk-cover b { font: 600 clamp(24px, 2.4vw, 34px)/1.1 var(--serif-display); } .bk-cover i { font: 500 18px var(--serif); } .bk-cover .mono { font-size: 14px; }
+.bk-ch { columns: 2 340px; gap: 40px; margin: 0; padding-left: 1.4em; } .bk-ch li { margin-bottom: 8px; break-inside: avoid; font-size: 18px; } .bk-ch a { text-decoration: none; border-bottom: 1px solid rgb(17 18 22 / .3); }
+@media (max-width: 800px) { .bk-hero { grid-template-columns: 1fr; } .bk-cover { max-width: 260px; } }
+.bk-ch a, .chapters a { display: block; padding: 8px 0; } /* block: the list number lines up with the first line */
+.ab-photo.sm { max-width: 316px; } /* the 2010 portrait is 290 px wide: do not enlarge it */

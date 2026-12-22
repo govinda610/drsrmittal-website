@@ -1,0 +1,53 @@
+---
+import Site from "../../../layouts/Site.astro";
+import "../../../styles/lesson.css";
+import "../../../styles/reader.css";
+import * as S from "../../../lib/seo";
+import { listLessons, loadLesson } from "../../../lib/lesson";
+import FigureHost from "../../../components/lesson/FigureHost";
+export function getStaticPaths() {
+  return listLessons().flatMap((L) => L.chapters.map((c) => ({ params: { slug: L.slug, chapter: c.slug } })));
+}
+const L = loadLesson(Astro.params.slug!);
+const i = L.chapters.findIndex((c) => c.slug === Astro.params.chapter), ch = L.chapters[i];
+const prev = L.chapters[i - 1], next = L.chapters[i + 1];
+const beat = "M0 26 L10 26 Q13 19 16 26 L22 26 L25 31 L29 3 L33 35 L36 26 L44 26 Q50 17 56 26 L64 26";
+const refsJson = JSON.stringify(L.refs), base = `/lessons/${L.slug}/`, here = `${base}${ch.slug}/`;
+const linput = { slug: L.slug, title: `${ch.n}. ${ch.title} | ${L.meta.title}`, summary: L.meta.summary, lastReviewed: L.meta.lastReviewed, readingMinutes: ch.minutes, topic: S.TOPICS[L.slug] };
+const md = ch.kind === "quiz" ? (await import("node:fs")).readFileSync(`src/content/lessons/${L.slug}.md`, "utf8") : "";
+const ld = [S.lesson(linput, here), ...(ch.kind === "quiz" ? [S.quiz(here, `${L.meta.title}: MCQs`, S.mcqs(md))] : [])];
+---
+<Site title={(() => { const full = `${ch.title} — ${L.meta.title}`; return full.length <= 62 ? full : ch.title.length <= 62 ? ch.title : ch.title.slice(0, 59).replace(/\s+\S*$/, "") + "…"; })()} description={(ch.sections.length ? `${L.meta.title}, chapter ${ch.n}: ${ch.title}. ${ch.sections.map((s) => s.title).join(", ")}.` : `${ch.title} for the lesson “${L.meta.title}” by Dr. S.R. Mittal. ${L.meta.summary}`).slice(0, 158)} active="lessons" type="article" jsonLd={ld} crumbs={[{ name: "Lessons", path: "/lessons/" }, { name: L.meta.title, path: base }, { name: `${ch.n}. ${ch.title}`, path: here }]}>
+  <div class="wrap" data-lesson={L.slug} data-chapter={ch.slug}>
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/lessons/">Cardiology Lessons</a> <span>/</span> <a href="../">{L.meta.title}</a> <span>/</span> <span>Chapter {ch.n}</span></nav>
+    <div class="rd-top">
+      <nav class="strip" aria-label="Chapters, as a rhythm strip">
+        {L.chapters.map((c) => (
+          <a href={`../${c.slug}/`} data-ch={c.slug} aria-current={c.slug === ch.slug ? "page" : undefined} title={`${c.n}. ${c.title}`}>
+            <svg viewBox="0 0 64 40" aria-hidden="true"><path d={beat} fill="none" stroke="currentColor" stroke-width={c.slug === ch.slug ? 3 : 2} stroke-linejoin="round" stroke-linecap="round" /></svg>
+            <span>{c.n}</span><span class="sr-only">{c.title}</span>
+          </a>))}
+      </nav>
+    </div>
+    <div class="rd-grid">
+      <aside class="toc" aria-label="In this chapter">
+        {ch.sections.length > 0 && <><p>In this chapter</p><ol>{ch.sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ol></>}
+        <p>Chapters</p>
+        <ol class="chs">{L.chapters.map((c) => <li><a href={`../${c.slug}/`} aria-current={c.slug === ch.slug ? "page" : undefined}>{c.n}. {c.title}</a></li>)}</ol>
+      </aside>
+      <article class="rd sheet">
+        <p class="kicker">{L.meta.title} · Chapter {ch.n} of {L.chapters.length}</p>
+        <h1>{ch.title}</h1>
+        <p class="ch-meta"><span>{ch.minutes} min read</span>{ch.figures.length > 0 && <span>{ch.figures.length} interactive figure{ch.figures.length > 1 ? "s" : ""}</span>}<span>By {L.meta.author}</span></p>
+        <div class="rd-body" set:html={ch.html} />
+        <nav class="pn" aria-label="Previous and next chapter">
+          {prev && <a href={`../${prev.slug}/`}><small>← Chapter {prev.n}</small><b>{prev.title}</b></a>}
+          {next && <a class="next" href={`../${next.slug}/`}><small>Chapter {next.n} →</small><b>{next.title}</b></a>}
+        </nav>
+      </article>
+    </div>
+  </div>
+  {ch.figures.length > 0 && <FigureHost client:only="react" />}
+  <script type="application/json" id="refs" set:html={refsJson} />
+  <script>import "../../../components/lesson/reader";</script>
+</Site>

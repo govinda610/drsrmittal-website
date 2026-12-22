@@ -1,0 +1,31 @@
+---
+import Site from "../../layouts/Site.astro";
+import "../../styles/about.css";
+import * as S from "../../lib/seo";
+import { papers } from "../../lib/research";
+// Chapter titles from the verified bibliography (Springer, 2023). Book facts: research/profile/profile.md §6.
+const chapters = papers().filter((p) => p.type === "Book chapter").sort((a, b) => a.title.localeCompare(b.title));
+const doi = "10.1007/978-981-99-0127-2";
+---
+<Site title="Books by Dr. S.R. Mittal — Insights into Electrocardiograms" description="Insights into Electrocardiograms with MCQs by Dr. Sitaram Mittal (Springer, 2023): the ECG taught chapter by chapter with tracings and MCQs. His exercise ECG book is in preparation." active="books" type="book" jsonLd={[S.book()]} crumbs={[{ name: "Books", path: "/books/" }]}>
+  <div class="wrap ab">
+    <header class="bk-hero">
+      <div class="bk-cover sheet" aria-hidden="true"><span class="mono">Springer · 2023</span><b>Insights into Electrocardiograms with MCQs</b><i>Sitaram Mittal</i><svg viewBox="0 0 300 60"><path d="M0 40 H70 Q78 30 86 40 H104 L110 46 L120 6 L130 54 L136 40 H170 Q186 24 202 40 H300" fill="none" stroke="#d1122b" stroke-width="3" stroke-linejoin="round" /></svg></div>
+      <div>
+        <p class="kicker">Books</p>
+        <h1>Insights into Electrocardiograms with MCQs</h1>
+        <p class="ab-lede">Springer, 2023. Each chapter takes one finding on the ECG, explains the mechanism, shows it in tracings, sums it up and ends with questions. {chapters.length} chapters.</p>
+        <div class="ab-facts"><span><b>2023</b> Springer Singapore</span><span><b>{chapters.length}</b> chapters</span><span><b>ISBN</b> 978-981-99-0126-5 (print)</span><span><b>DOI</b> {doi}</span></div>
+        <div class="feat-ctas"><a class="btn solid" href={`https://doi.org/${doi}`} target="_blank" rel="noopener">See it at Springer ↗</a><a class="btn line" href="/lessons/">Free lessons</a></div>
+      </div>
+    </header>
+    <section class="ab-sec" aria-labelledby="ch-h">
+      <h2 id="ch-h">Chapters</h2>
+      <ol class="bk-ch">{chapters.map((c) => <li>{c.doi ? <a href={c.doi.startsWith("http") ? c.doi : `https://doi.org/${c.doi}`} target="_blank" rel="noopener">{c.title}</a> : c.title}</li>)}</ol>
+    </section>
+    <section class="ab-sec" aria-labelledby="next-h">
+      <h2 id="next-h">In preparation</h2>
+      <article class="known"><article><h3>Insights in Exercise Electrocardiography Testing</h3><p>His book on the treadmill test, drawn from a decade of his own studies of heart rate, blood pressure and the ECG during and after exercise. It will be published on this site, free to read.</p><a href="/research/">His exercise ECG papers →</a></article></article>
+    </section>
+  </div>
+</Site>

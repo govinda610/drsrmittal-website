@@ -1,0 +1,36 @@
+---
+// Verified milestones only (research/profile/*.md). Photos are real; never generated.
+const beats = [
+  { y: "1969", t: "MBBS, Rajasthan University", d: "Gold medal for standing first in the final examination.", img: "/img/mbbs-1969.jpg", alt: "Dr. S.R. Mittal as a young man in a suit and tie, around the time of his MBBS, 1969" },
+  { y: "1974", t: "MD Medicine", d: "RNT Medical College, Udaipur. Best thesis of his year." },
+  { y: "1979", t: "DM Cardiology", d: "PGIMER, Chandigarh. Among the first cardiologists of Rajasthan." },
+  { y: "1980s", t: "A cardiology division in Ajmer", d: "Co-heads the division at JLN Medical College, the first in any Rajasthan medical college." },
+  { y: "1995", t: "Professor and Head of Cardiology", d: "JLN Medical College, Ajmer." },
+  { y: "1997", t: "President, Indian Society of Electrocardiology", d: "" },
+  { y: "2005", t: "Principal and Controller", d: "JLN Medical College and its hospitals, Ajmer, until 2008. Dr. B.C. Roy National Award, 2005." },
+  { y: "2008", t: "Rashtrapati Bhavan", d: "President Pratibha Patil presents the Dr. B.C. Roy National Award, 1 July 2008.", img: "/img/award-2005.jpg", alt: "President Pratibha Patil presents the Dr. B.C. Roy National Award to Dr. S.R. Mittal at Rashtrapati Bhavan, 2008" },
+  { y: "c. 2010", t: "Ajmer", d: "At his desk. More than 470 papers, 250 of them on the electrocardiogram.", img: "/img/portrait-2010.jpg", alt: "Dr. S.R. Mittal at his desk, around 2010" },
+  { y: "2023", t: "Insights into Electrocardiograms with MCQs", d: "Springer. His teaching, chapter by chapter, case by case." },
+  { y: "Today", t: "Jaipur", d: "Consulting at Saket Hospital. Writing his next book, and these lessons.", img: "/img/portrait-today.png", alt: "Dr. S.R. Mittal today" },
+];
+---
+<section class="life" id="life" aria-labelledby="life-h">
+  <div class="life-pin">
+    <div class="wrap life-head"><h2 id="life-h">A life, annotated like a tracing.</h2><a class="more-link" href="/about/">His full story →</a></div>
+    <div class="life-track" id="life-track">
+      <canvas id="life-canvas" aria-hidden="true"></canvas>
+      <ol class="beats">
+        {beats.map((b, i) => (
+          <li class="beat" data-i={i}>
+            <span class="tick" aria-hidden="true"></span>
+            <span class="yr">{b.y}</span>
+            <span class="bt">{b.t}</span>
+            {b.d && <span class="bd">{b.d}</span>}
+            {b.img && <figure class="print"><img src={b.img} alt={b.alt} decoding="async" /></figure>}
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="head-line" aria-hidden="true"></div>
+  </div>
+</section>

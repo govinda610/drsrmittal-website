@@ -1,0 +1,21 @@
+# Cardiology Lessons by Dr. S.R. Mittal
+
+> Free ECG and cardiology lessons from a teacher of electrocardiography. Written and taught by Dr. S.R. Mittal, an Indian cardiologist (DM Cardiology, PGIMER Chandigarh, 1979). Free to read; content is educational and not individual medical advice.
+
+Indian cardiologist and teacher of electrocardiography. DM Cardiology (PGIMER Chandigarh, 1979); former Professor and Head of Cardiology and Principal, JLN Medical College, Ajmer; author of "Insights into Electrocardiograms with MCQs" (Springer, 2023).
+
+## Lessons (free, interactive; each has a plain-markdown twin)
+- [Heart rate response to exercise](https://drsrmittal.com/lessons/exercise-heart-rate-response.md): Heart rate is the most quoted number on a treadmill report, yet most normal people do not raise it in a straight line. This lesson builds the mechanism first, then uses Dr. Mittal's studies of normal persons to read the pre-exercise jump, the stage-wise pattern, the ceiling and the recovery, and shows where the pattern begins to point to disease.
+- [Right ventricular infarction](https://drsrmittal.com/lessons/right-ventricular-infarction.md): Right ventricular infarction is a hemodynamic syndrome in which an ischemic, stiff right ventricle fails to deliver blood to a healthy left ventricle inside a fixed pericardium. This lesson builds the mechanism first, then the electrocardiogram, treatment, imaging and prognosis, and gives every claim its number and its level of evidence.
+- [ST-segment elevation during exercise](https://drsrmittal.com/lessons/st-elevation-during-exercise.md): Most exercise ST changes are depressions, so ST elevation draws attention. This lesson builds the mechanism first (the direction of the ST vector and the viewpoint of each lead), then reads elevation in aVR, V1, aVL and the inferior and anterior leads, with and without an old infarct, and ends with the look-alikes that are not ischemia.
+- [The U wave during exercise](https://drsrmittal.com/lessons/the-u-wave.md): The U wave is the smallest wave on the electrocardiogram and the easiest to lose on a treadmill report. This lesson explains where it sits, why tachycardia and the averaging window hide it, why it comes back in recovery, and how an inverted U wave relates to disease of the left anterior descending artery, with the numbers from published series.
+
+## Author
+- [About Dr. S.R. Mittal](https://drsrmittal.com/about/): credentials, career, awards, contact
+- [Books](https://drsrmittal.com/books/): "Insights into Electrocardiograms with MCQs" (Springer Singapore, 2023), DOI 10.1007/978-981-99-0127-2
+- [Research library](https://drsrmittal.com/research/): 0 publications; main themes: 
+- [Where he consults](https://drsrmittal.com/visits/)
+
+## Optional
+- [Full text of all lessons and bibliography](https://drsrmittal.com/llms-full.txt)
+- [Lesson library](https://drsrmittal.com/lessons/)

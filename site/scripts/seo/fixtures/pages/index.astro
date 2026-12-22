@@ -1,0 +1,7 @@
+---
+import SeoHead from '/src/components/seo/SeoHead.astro';
+import { person, website, breadcrumbs, SITE_NAME } from '/src/lib/seo';
+---
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" />
+<SeoHead title={SITE_NAME} rawTitle description="Free ECG and cardiology lessons by Dr. S.R. Mittal, cardiologist and teacher of electrocardiography: interactive lessons, MCQs, research library and books." canonicalPath="/" jsonLd={[person(), website()]} />
+</head><body><h1>Home</h1><a href="/lessons/right-ventricular-infarction/">RVI</a><a href="/research/">R</a><img src="/img/portrait-2010.jpg" alt="Dr. S.R. Mittal" /></body></html>

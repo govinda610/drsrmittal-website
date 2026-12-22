@@ -1,0 +1,18 @@
+---
+import fs from 'node:fs';
+import SeoHead from '/src/components/seo/SeoHead.astro';
+import * as S from '/src/lib/seo';
+const md = fs.readFileSync('src/content/lessons/right-ventricular-infarction.md', 'utf8');
+const fm = S.frontmatter(md);
+const slug = 'right-ventricular-infarction';
+const path = `/lessons/${slug}/`;
+const chapters = S.chapters(md).map((c) => ({ name: c.name, path: `${path}${c.slug}/` }));
+const ld = [
+  S.lesson({ slug, title: fm.title, summary: fm.summary, lastReviewed: fm.lastReviewed, readingMinutes: Number(fm.readingMinutes), topic: S.TOPICS[slug], chapters, references: S.references(md) }),
+  S.quiz(path, `${fm.title}: self-test`, S.mcqs(md)),
+  S.breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Lessons', path: '/lessons/' }, { name: fm.title, path }]),
+];
+---
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" />
+<SeoHead title={`${fm.title}: ECG, V4R and haemodynamics`} description={fm.summary} canonicalPath={path} type="article" markdownPath={`/lessons/${slug}.md`} modifiedTime={fm.lastReviewed} jsonLd={ld} />
+</head><body><h1>{fm.title}</h1><a href="/">home</a></body></html>

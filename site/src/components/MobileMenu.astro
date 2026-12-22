@@ -1,0 +1,24 @@
+---
+// Phones and small tablets: the header has room for only one link, so every page gets a clear "Menu" button
+// that opens a full-screen list of the main sections (large type, large targets).
+const links = [
+  ["/", "Home"], ["/about/", "About Dr. Mittal"], ["/research/", "Research"], ["/books/", "Books"],
+  ["/lessons/", "Cardiology Lessons"], ["/heart/", "Heart Playground"], ["/visits/", "Visits and appointments"],
+];
+const here = Astro.url.pathname;
+---
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+<div class="mnav" id="mnav" hidden>
+  <div class="mnav-top"><span>Dr. S.R. Mittal</span><button class="mnav-close" type="button">Close</button></div>
+  <ul>{links.map(([h, t]) => <li><a href={h} aria-current={here === h ? "page" : undefined}>{t}</a></li>)}</ul>
+</div>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".menu-btn")!, nav = document.getElementById("mnav")!;
+  document.body.append(nav); // the header may create its own containing block; the overlay must cover the whole page
+  const set = (open: boolean) => { nav.hidden = !open; btn.setAttribute("aria-expanded", String(open)); document.documentElement.style.overflow = open ? "hidden" : "";
+    if (open) nav.querySelector<HTMLElement>("a")?.focus(); else btn.focus(); };
+  btn.addEventListener("click", () => set(true));
+  nav.querySelector(".mnav-close")!.addEventListener("click", () => set(false));
+  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !nav.hidden) set(false); });
+</script>

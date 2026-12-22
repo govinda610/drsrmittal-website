@@ -1,0 +1,15 @@
+---
+import Site from "../../layouts/Site.astro";
+import "../../styles/visits.css";
+import * as S from "../../lib/seo";
+import VisitsApp from "../../components/visits/VisitsApp";
+const ld = [S.clinic({ name: "Saket Hospital", locality: "Jaipur" })];
+---
+<Site title="Where is Dr. Mittal? Ajmer visit dates" description="Dr. S.R. Mittal's upcoming Ajmer visit dates, and how to ask for a time. In Jaipur he consults at Saket Hospital." active="visits" jsonLd={ld} crumbs={[{ name: "Visits", path: "/visits/" }]}>
+  <div class="wrap visits">
+    <p class="kicker">Visits</p>
+    <h1>Where is Dr. Mittal?</h1>
+    <noscript><p class="err">This page needs JavaScript to show visit dates. Please ask a family member to open it for you. In Jaipur, Dr. Mittal consults at Saket Hospital.</p></noscript>
+    <VisitsApp client:only="react" />
+  </div>
+</Site>

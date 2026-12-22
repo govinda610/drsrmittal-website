@@ -1,0 +1,55 @@
+---
+// Drop <SeoHead .../> inside <head>. It emits title, description, canonical, robots,
+// hreflang, Open Graph, Twitter, Google Scholar meta, markdown alternate and JSON-LD.
+// It does NOT emit charset/viewport/fonts/favicon: the layout owns those.
+import {
+  makeTitle, makeDescription, checkLengths, canonicalUrl, hreflangLinks,
+  openGraph, twitterCard, abs,
+} from '../../lib/seo';
+
+interface Props {
+  title: string; // page-specific part, e.g. "Right ventricular infarction"
+  description: string;
+  canonicalPath: string; // e.g. "/lessons/right-ventricular-infarction/"
+  type?: 'website' | 'article' | 'profile' | 'book';
+  image?: string; // path or URL, 1200x630; defaults to site card
+  imageAlt?: string;
+  jsonLd?: Array<Record<string, unknown>>;
+  noindex?: boolean;
+  scholarMeta?: Array<[string, string]>; // from scholarMeta()
+  translations?: Record<string, string>; // { hi: '/hi/...' }
+  markdownPath?: string; // e.g. "/lessons/right-ventricular-infarction.md"
+  publishedTime?: string;
+  modifiedTime?: string;
+  rawTitle?: boolean; // true: do not append " | site name" (home page)
+}
+const {
+  title, description, canonicalPath, type = 'website', image, imageAlt, jsonLd = [], noindex = false,
+  scholarMeta = [], translations = {}, markdownPath, publishedTime, modifiedTime, rawTitle = false,
+} = Astro.props;
+
+const fullTitle = rawTitle ? title : makeTitle(title);
+const desc = makeDescription(description);
+const canonical = canonicalUrl(canonicalPath);
+const social = { title: fullTitle, description: desc, path: canonicalPath, image, imageAlt, type, publishedTime, modifiedTime };
+const warnings = import.meta.env.DEV ? checkLengths(fullTitle, desc) : [];
+const robots = noindex
+  ? 'noindex, nofollow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+// "<" in JSON would let a title close the script tag early; escape it.
+const ld = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+<title>{fullTitle}</title>
+<meta name="description" content={desc} />
+<meta name="robots" content={robots} />
+<meta name="author" content="Dr. S.R. Mittal" />
+<link rel="canonical" href={canonical} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+{hreflangLinks(canonicalPath, translations).map((l) => <link rel="alternate" hreflang={l.hreflang} href={l.href} />)}
+{markdownPath && <link rel="alternate" type="text/markdown" href={abs(markdownPath)} />}
+<link rel="describedby" type="text/markdown" href={abs('/llms.txt')} />
+{openGraph(social).map(([p, c]) => <meta property={p} content={c} />)}
+{twitterCard(social).map(([n, c]) => <meta name={n} content={c} />)}
+{scholarMeta.map(([n, c]) => <meta name={n} content={c} />)}
+{jsonLd.map((o) => <script type="application/ld+json" set:html={ld(o)} />)}
+{warnings.length > 0 && <Fragment set:html={`<!-- SEO warnings: ${warnings.join('; ')} -->`} />}

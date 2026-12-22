@@ -1,0 +1,25 @@
+---
+const topics = ["All", "RV infarction", "ECG / arrhythmia", "exercise/treadmill ECG", "right heart / pulmonary", "echocardiography", "coronary / MI", "esophageal ECG", "hypertension"];
+const label: Record<string, string> = { "exercise/treadmill ECG": "Exercise ECG", "right heart / pulmonary": "Right heart", "coronary / MI": "Coronary disease", "esophageal ECG": "Oesophageal ECG", "ECG / arrhythmia": "ECG and arrhythmia" };
+---
+<section class="research" id="research" aria-labelledby="res-h">
+  <div class="wrap res-head">
+    <h2 id="res-h">Fifty years in print.</h2>
+    <p>More than 470 papers, 250 of them on the electrocardiogram. The <b id="res-n">276</b> that can be traced in the indexes are listed here; each year of his work is drawn as one heartbeat, as tall as that year's output. <a class="more-link" href="/research/">Open the full research library →</a></p>
+  </div>
+  <div class="wrap">
+    <div class="rhythm-wrap">
+      <canvas id="pub-rhythm" role="img" aria-label="Publications per year, 1970 to 2024, drawn as an ECG"></canvas>
+      <div class="pub-tip mono" id="pub-tip" hidden></div>
+    </div>
+    <div class="res-controls">
+      <div class="chips" role="group" aria-label="Filter by topic">
+        {topics.map((t, i) => <button class="chip" data-topic={t} aria-pressed={i === 0 ? "true" : "false"}>{label[t] ?? t}<span class="cnt"></span></button>)}
+      </div>
+      <label class="search"><span class="sr-only">Search papers</span><input id="pub-q" type="search" placeholder="Search titles and journals" autocomplete="off" /></label>
+    </div>
+    <p class="res-status mono" id="res-status" aria-live="polite"></p>
+    <ol class="papers" id="papers"></ol>
+    <button class="btn line more" id="pub-more" hidden>Show more papers</button>
+  </div>
+</section>

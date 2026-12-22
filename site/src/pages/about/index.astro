@@ -1,0 +1,73 @@
+---
+import Site from "../../layouts/Site.astro";
+import "../../styles/about.css";
+import * as S from "../../lib/seo";
+// Facts from research/profile/profile.md (verified, or labelled "from his CV"). Nothing invented.
+const career = [
+  ["1973", "Tutor, Forensic Medicine, then Medicine", "SMS Medical College, Jaipur and JLN Medical College, Ajmer"],
+  ["1976", "Assistant Professor of Medicine", "JLN Medical College, Ajmer"],
+  ["1979", "Assistant Professor of Medicine (Cardiology)", "After the DM in Cardiology at PGIMER, Chandigarh. Co-heads the cardiology division at JLN, the first in a Rajasthan medical college."],
+  ["1992", "Professor of Medicine", "JLN Medical College, Ajmer"],
+  ["1995", "Professor and Head of Cardiology", "JLN Medical College, Ajmer; Senior Professor from 2002"],
+  ["2005", "Principal and Controller", "JLN Medical College and Associated Group of Hospitals, Ajmer, until 30 June 2008"],
+  ["2005", "Mittal Hospital and Research Centre", "Pushkar Road, Ajmer, inaugurated 4 November 2005"],
+  ["2023", "Insights into Electrocardiograms with MCQs", "Springer. 51 chapters of his teaching"],
+  ["Now", "Senior consultant cardiologist", "Saket Hospital, Jaipur"],
+];
+const education = [["1969", "MBBS", "Rajasthan University. Dr. Hiranandani Gold Medal for standing first."], ["1974", "MD (Medicine)", "RNT Medical College, Udaipur. Best thesis award."], ["1979", "DM (Cardiology)", "PGIMER, Chandigarh."]];
+const verified = [
+  ["Dr. B.C. Roy National Award", "2005 award, presented by President Pratibha Patil at Rashtrapati Bhavan on 1 July 2008, for his contribution to medical research.", "The Hindu, 2 July 2008"],
+  ["Gen. Amir Chand Oration", "National Academy of Medical Sciences, 2008–09.", "NAMS Handbook 2021"],
+  ["Fellow, National Academy of Medical Sciences", "Elected 2002 (FAMS).", "NAMS Fellows roll"],
+  ["President, Indian Society of Electrocardiology", "1997.", "His CV"],
+];
+const cvHonours = [
+  "Uma Rani Banerjea Oration, Cardiological Society of India, 2009", "Hari-om Ashram Alembic Award, Medical Council of India, 2005",
+  "Sir Shriram Memorial Award, National Academy of Medical Sciences, 2002–03", "HSI–UN Mehta Torrent Oration, Hypertension Society of India, 2000",
+  "Dr. Shurvir Singh Trust Medical Scientist Award, 1999", "V.V. Shah Memorial Oration, Cardiological Society of India, 1995", "Searle Oration, APICON, 1995",
+  "Dr. Shurvir Singh Trust Visiting Professorship, Association of Physicians of India, 1993", "Mrs. Jal R. Vakil Lectureship, API, 1992",
+  "Dr. Coelho Memorial Lectureship, API, 1989", "Dr. D.P. Basu Award, API, 1986", "Dr. R.S. Rajagopalan Award, Indian Society of Electrocardiology, 1985 and 1987",
+  "Starr-Ahmad Fellowship, Heart Institute, St. Vincent Hospital, Portland, Oregon (visiting cardiologist)", "Dr. Farooq Abdulla Oration, SMS Medical College, Jaipur, 1996",
+  "Gargi Devi Shurvir Singh Prize for the best paper from Rajasthan's medical colleges, 1985–86", "“Hriday Ratn”, Health Minister, Government of Rajasthan",
+  "“Chikitsa Seva Ratn”, RMCTA, Ajmer, 1999", "Founder Secretary, Ajmer chapter of the Cardiological Society of India, 1990–2008",
+];
+---
+<Site title="About Dr. S.R. Mittal — cardiologist and ECG teacher" description="Dr. S.R. (Sitaram) Mittal: DM Cardiology (PGIMER 1979), former Principal of JLN Medical College Ajmer, Dr. B.C. Roy National Award, President of the Indian Society of Electrocardiology 1997. Now at Saket Hospital, Jaipur." active="about" type="profile" jsonLd={[S.person()]} crumbs={[{ name: "About", path: "/about/" }]}>
+  <div class="wrap ab">
+    <header class="ab-hero">
+      <figure class="ab-photo sheet"><img src="/img/award-2005.jpg" alt="President Pratibha Patil presents the Dr. B.C. Roy National Award to Dr. S.R. Mittal at Rashtrapati Bhavan, 1 July 2008" /><figcaption class="mono">Rashtrapati Bhavan, 1 July 2008</figcaption></figure>
+      <div>
+        <p class="kicker">About</p>
+        <h1>Dr. S.R. Mittal</h1>
+        <p class="ab-lede">Cardiologist and teacher. For fifty years he has taught doctors to read the heart from its tracings: first at JLN Medical College, Ajmer, where he helped found the cardiology division and later served as Principal, and now through his book and these free lessons.</p>
+        <div class="ab-facts">
+          <span><b>1979</b> DM Cardiology, PGIMER</span><span><b>1997</b> President, Indian Society of Electrocardiology</span>
+          <span><b>2005–08</b> Principal, JLN Medical College</span><span><b>470+</b> papers in his CV</span>
+        </div>
+        <div class="feat-ctas"><a class="btn solid" href="/visits/">Where to see him now</a><a class="btn line" href="/research/">His research</a></div>
+      </div>
+    </header>
+    <section class="ab-sec" aria-labelledby="hon-h">
+      <h2 id="hon-h">Honours</h2>
+      <div class="hon-grid">{verified.map(([t, d, s]) => <article class="hon"><h3>{t}</h3><p>{d}</p><p class="mono src">Source: {s}</p></article>)}</div>
+      <details class="cv-hon"><summary>More honours, from his CV ({cvHonours.length})</summary><ul>{cvHonours.map((h) => <li>{h}</li>)}</ul></details>
+    </section>
+    <section class="ab-sec two" aria-labelledby="car-h">
+      <div><h2 id="car-h">Career</h2>
+        <ol class="tl">{career.map(([y, t, d]) => <li><span class="tl-y">{y}</span><div><b>{t}</b><p>{d}</p></div></li>)}</ol></div>
+      <div><h2>Education</h2>
+        <ol class="tl">{education.map(([y, t, d]) => <li><span class="tl-y">{y}</span><div><b>{t}</b><p>{d}</p></div></li>)}</ol>
+        <figure class="ab-photo sm sheet"><img src="/img/portrait-2010.jpg" alt="Dr. S.R. Mittal at his desk, around 2010" /><figcaption class="mono">Ajmer, around 2010</figcaption></figure>
+      </div>
+    </section>
+    <section class="ab-sec" aria-labelledby="known-h">
+      <h2 id="known-h">What his work is known for</h2>
+      <div class="known">
+        <article><h3>Oesophageal electrocardiography</h3><p>Oesophageal leads for ischaemia the surface ECG misses: postero-basal ischaemia on exercise, early ischaemia in hypertension, and RV hypertrophy in chronic lung disease (1986–1991).</p></article>
+        <article><h3>The exercise ECG</h3><p>From exercise oesophageal ECGs in the 1980s to a large programme on treadmill-test physiology since 2016: heart-rate and blood-pressure responses during and after the Bruce protocol. His next book.</p></article>
+        <article><h3>Right ventricular infarction on the surface ECG</h3><p>Criteria for RV involvement in inferior infarction (ST elevation in III greater than II, ST depression in I and aVL), slurring of the R wave in aVR and the right-sided leads, isolated RV infarction (1992, 1994), and the situations in which the ECG fails: masking by posterior infarction, imitation by atrial flutter, bundle branch block and pre-excitation.</p><a href="/lessons/right-ventricular-infarction/">Lesson 1 →</a></article>
+        <article><h3>The right ventricle by echo</h3><p>RV function in mitral stenosis, in mild hypertension and after isolated LAD occlusion; RV ejection fraction against TAPSE; hepatic vein Doppler; the load dependence of tissue Doppler.</p></article>
+      </div>
+    </section>
+  </div>
+</Site>

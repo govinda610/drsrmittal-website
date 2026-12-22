@@ -1,0 +1,81 @@
+---
+import "../../components/p1/fonts.css";
+import "../../components/p1/p1.css";
+import "../../components/p1/sections.css";
+import Teaching from "../../components/p1/Teaching.astro";
+import TwelveLead from "../../components/p1/TwelveLead.astro";
+import Life from "../../components/p1/Life.astro";
+import Closing from "../../components/p1/Closing.astro";
+import Research from "../../components/p1/Research.astro";
+const arrow = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>`;
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dr. S.R. Mittal — Cardiologist and teacher of electrocardiography</title>
+  <meta name="description" content="Dr. S.R. Mittal: cardiologist, former Principal of JLN Medical College Ajmer, Dr. B.C. Roy National Award. Free cardiology lessons in his own words, tracings and diagrams." />
+  <link rel="preload" href="/fonts/brygada-1918-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script is:inline>document.documentElement.classList.add(new URLSearchParams(location.search).get("v") === "b" ? "hv-b" : "hv-a");</script>
+  <style is:global>
+    /* Preview only: the name on one line. A = above the trace, B = over the trace. */
+    .hv-a .hero-copy { grid-template-rows: auto 1fr auto; }
+    .hv-a .name, .hv-b .name { display: flex; flex-wrap: nowrap; gap: 0.28em; grid-row: 1; align-items: baseline; }
+    .hv-a .name .l1, .hv-a .name .l2, .hv-b .name .l1, .hv-b .name .l2 { grid-row: auto; justify-self: auto; transform: none; font-size: clamp(54px, 9.2vw, 170px); }
+    .hv-a .hero-foot, .hv-b .hero-foot { grid-row: 3; }
+    .hv-b .hero-copy { grid-template-rows: 1fr auto auto; }
+    .hv-b .name { grid-row: 2; align-self: start; margin-top: -34vh; z-index: 3; }
+    .hv-b .name .l1, .hv-b .name .l2 { font-size: clamp(60px, 11vw, 210px); text-shadow: 0 0 0.12em var(--paper), 0 0 0.04em var(--paper); }
+    @media (max-width: 759px) {
+      .hv-a .name .l1, .hv-a .name .l2, .hv-b .name .l1, .hv-b .name .l2 { font-size: 11.2vw; }
+      .hv-a .name { margin-top: 64px; }
+      .hv-b .name { margin-top: -30vh; }
+      
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr" id="hdr">
+    <a class="who" href="/">Dr. S.R. Mittal</a>
+    <div class="readout" aria-label="Live ECG readout from a real recording">
+      <span class="beat" id="beatdot"></span><span>Lead II</span><span>25 mm/s</span><span>10 mm/mV</span><span>HR <b id="hr">--</b></span>
+    </div>
+    <nav aria-label="Main">
+      <a href="/lessons/" class="keep">Lessons</a><a href="/research/">Research</a><a href="/about/">About</a><a href="/books/">Books</a><a href="/visits/">Visits</a>
+      <button class="calm" id="calm" aria-pressed="false" title="Stop all motion">Calm</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="stage-sec" aria-label="Introduction">
+      <div class="stage-pin" id="stage-pin">
+        <div class="hero-paper" aria-hidden="true"></div>
+        <canvas id="stage" class="stage-canvas" role="img" aria-label="A real ECG recording sweeping live, annotated wave by wave. Scroll to see all twelve leads."></canvas>
+        <div class="vitals" aria-hidden="true"><span class="vdot" id="vdot"></span><span class="hr-big" id="hrbig">--</span><span class="bpm">bpm</span><span class="status mono" id="status">Leads off</span></div>
+        <div class="trace-ctl" role="group" aria-label="Choose what the tracing shows">
+          <div class="row"><button data-cond="norm" aria-pressed="true">Normal rhythm</button><button class="imi" data-cond="imi" aria-pressed="false">Inferior infarction</button></div>
+          <div class="row"><button data-lead="II" aria-pressed="true">II</button><button data-lead="III" aria-pressed="false">III</button><button data-lead="AVF" aria-pressed="false">aVF</button></div>
+        </div>
+        <div class="hero-copy wrap">
+          <h1 class="name" id="name"><span class="l1">Dr. S.R.</span> <span class="l2">Mittal</span></h1>
+          <div class="hero-foot">
+            <p class="hero-line">Cardiologist. For five decades he has taught doctors to read the heart from its tracings, and he still draws every diagram by hand.</p>
+            <div class="hero-ctas">
+              <a class="btn solid" href="#lessons">Begin the first lesson <Fragment set:html={arrow} /></a>
+              <a class="btn line" href="#life">His life and work</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="index-sec" id="index" aria-labelledby="tl-h">
+      <TwelveLead />
+    </section>
+    <Teaching />
+    <Life />
+    <Research />
+    <Closing />
+  </main>
+  <script src="../../components/p1/main.ts"></script>
+  {import.meta.env.DEV && <script is:inline src="/review/comments.js" defer></script>}
+</body>
+</html>

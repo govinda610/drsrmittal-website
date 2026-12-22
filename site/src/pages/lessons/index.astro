@@ -1,0 +1,65 @@
+---
+import Site from "../../layouts/Site.astro";
+import "../../styles/lesson.css";
+import { listLessons } from "../../lib/lesson";
+import * as S from "../../lib/seo";
+const lessons = listLessons();
+const present = new Set(lessons.map(() => "Lessons")); // tabs appear only for types that have content (articles, monographs… later)
+const arrow = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>`;
+// Topics he has published on, offered as the next lessons. Labelled "suggested": nothing here is written yet.
+const planned = [
+  { t: "Lead aVR: the forgotten lead", k: "ECG", p: "What the one lead that looks at the heart from the right shoulder tells you." },
+  { t: "Oesophageal electrocardiography", k: "ECG · Arrhythmia", p: "Seeing the P wave where the surface ECG cannot." },
+  { t: "Isolated right ventricular infarction", k: "Monograph", p: "His 1992 and 1994 series, re-read against today's evidence." },
+  { t: "Pre-excitation and the ECG of infarction", k: "Article", p: "How an accessory pathway hides or imitates an infarction." },
+];
+---
+<Site title="Cardiology Lessons by Dr. S.R. Mittal — free ECG lessons" description="Free cardiology lessons by Dr. S.R. Mittal: right ventricular infarction, the ECG, exercise testing, with interactive diagrams, MCQs and references." active="lessons" crumbs={[{ name: "Lessons", path: "/lessons/" }]} jsonLd={[S.collection("Cardiology Lessons by Dr. S.R. Mittal", "/lessons/", "Free interactive cardiology lessons", lessons.map((l) => ({ name: l.meta.title, path: `/lessons/${l.slug}/` })))]}>
+  <div class="wrap">
+    <header class="lib-head">
+      <h1>Cardiology <em>Lessons</em></h1>
+      <p>By Dr. S.R. Mittal. Each lesson builds the mechanism, shows it in an interactive diagram you can change, and asks you to predict before it answers. Free to read.</p>
+    </header>
+    <div class="lib-bar" role="search">
+      <label class="lib-search"><span class="sr-only">Search lessons</span>
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+        <input id="q" type="search" placeholder="Search: V4R, septum, nitrates, echo…" autocomplete="off" /></label>
+      <div class="lib-tabs" role="group" aria-label="Type">
+        {["All", ...new Set(["Lessons", "Articles", "Monographs", "Diagrams", "ECG cases"].filter((t) => present.has(t)))].map((t, i) => <button data-type={t} aria-pressed={i === 0 ? "true" : "false"}>{t}</button>)}
+      </div>
+    </div>
+    {lessons.map((L, i) => (
+      <a class="feat sheet item" data-type="Lessons" data-text={(L.meta.title + " " + L.meta.subtitle + " " + L.meta.summary + " " + L.chapters.map((c) => c.title + " " + c.sections.map((s) => s.title).join(" ")).join(" ")).toLowerCase()} href={`/lessons/${L.slug}/`}>
+        <div class="feat-art" aria-hidden="true"><canvas data-live={L.meta.liveEcg || "norm:II"}></canvas></div>
+        <div class="feat-body">
+          <p class="kicker">Lesson {L.meta.lessonNo || i + 1}</p>
+          <h2>{L.meta.title}</h2>
+          <p class="sub">{L.meta.subtitle}</p>
+          <div class="stats">
+            <span class="chip"><b>{L.chapters.length}</b> chapters</span><span class="chip"><b>{L.minutes}</b> min</span>
+            <span class="chip"><b>{L.figures.length}</b> interactive figures</span><span class="chip"><b>{L.mcqCount}</b> MCQs</span><span class="chip"><b>{L.refs.length}</b> references</span>
+          </div>
+          {L.meta.status && <p class="status">{L.meta.status}</p>}
+          <div class="feat-ctas"><span class="btn solid">Open the lesson <Fragment set:html={arrow} /></span></div>
+        </div>
+      </a>
+    ))}
+    <p class="empty" id="empty">Nothing matches yet. Try another word, or ask Dr. Mittal for the lesson you need.</p>
+    <section class="lib-sec" aria-labelledby="next-h">
+      <h2 id="next-h">Suggested next</h2>
+      <p>Topics from his own research and teaching. Not written yet; each will be his words, checked by him.</p>
+      <div class="plan-grid">{planned.map((p) => <div class="plan"><span class="k">{p.k}</span><p class="t">{p.t}</p><p>{p.p}</p></div>)}</div>
+    </section>
+  </div>
+  <script>
+    import "../../components/lesson/liveEcg";
+    const q = document.getElementById("q") as HTMLInputElement, tabs = [...document.querySelectorAll<HTMLButtonElement>(".lib-tabs button")];
+    const items = [...document.querySelectorAll<HTMLElement>(".item")], empty = document.getElementById("empty")!;
+    let type = "All";
+    const apply = () => { const words = q.value.toLowerCase().split(/\s+/).filter(Boolean); let shown = 0;
+      for (const it of items) { const ok = (type === "All" || it.dataset.type === type) && words.every((w) => it.dataset.text!.includes(w)); it.hidden = !ok; if (ok) shown++; }
+      empty.classList.toggle("on", shown === 0); };
+    q.addEventListener("input", apply);
+    tabs.forEach((t) => t.addEventListener("click", () => { type = t.dataset.type!; tabs.forEach((x) => x.setAttribute("aria-pressed", String(x === t))); apply(); }));
+  </script>
+</Site>

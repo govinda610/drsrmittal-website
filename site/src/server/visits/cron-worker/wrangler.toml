@@ -1,0 +1,12 @@
+name = "drsrmittal-visits-reminder"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+SITE_URL = "https://drsrmittal.com"
+
+# 13:30 UTC = 7:00 pm in India. Every evening, patients booked for the next day get a reminder.
+[triggers]
+crons = ["30 13 * * *"]
+
+# Secret (not in this file):  npx wrangler secret put DESK_API_TOKEN   (same value as the Pages secret)

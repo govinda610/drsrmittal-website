@@ -1,0 +1,37 @@
+Heart parts model — "Heart Playground"
+======================================
+
+Source
+  BodyParts3D / Anatomography, version 4.0 (2013-06-19 release)
+  The Database Center for Life Science (DBCLS), Japan
+  https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+  Archive used: partof_BP3D_4.0_obj_99.zip (per-part composite OBJ meshes,
+  selected via partof_element_parts.txt FMA -> FJ element mapping)
+
+Original authors / citation
+  Mitsuhashi N, Fujieda K, Tamura T, Kawamoto S, Takagi T, Okubo K.
+  BodyParts3D: 3D structure database for anatomical concepts.
+  Nucleic Acids Res. 2009 Jan;37(Database issue):D782-5.
+  https://doi.org/10.1093/nar/gkn613
+  Data archive DOI: http://doi.org/10.18908/lsdba.nbdc00837-000
+
+Licence
+  CC BY-SA 2.1 Japan (Creative Commons Attribution-ShareAlike 2.1 Japan)
+  http://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+  Attribution: "BodyParts3D, (c) The Database Center for Life Science
+  licensed under CC Attribution-Share Alike 2.1 Japan."
+
+Processing
+  Per-part OBJs merged, converted to one GLB (one named node per part),
+  oriented Y-up with the anterior surface toward +Z and the apex pointing
+  down-left in a front view (BP3D axes X=left, Y=posterior, Z=superior
+  remapped to (-X, Z, -Y)). Vessel tails (IVC, pulmonary veins) trimmed
+  to a 120 mm sphere around the heart; model centered on the heart.
+  "Interventricular septum" was NOT in the source data; it is derived
+  geometrically from the abutting left/right ventricle surfaces
+  (faces within 5 mm of the other ventricle) and is flagged
+  "derived": true in parts.json. All other parts are unmodified source
+  geometry (no decimation needed: 209k triangles total).
+  Units: millimetres.
+
+Parts index: parts.json (name, group, FMA id, triangle count, bbox).

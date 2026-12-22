@@ -1,0 +1,21 @@
+/* Inner pages: same ink-on-ECG-paper system as the home page, tuned for long reading. */
+.site { --ink: #111216; --ink-2: #2b2a28; }
+.site main { padding-top: 76px; min-height: 70vh; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 99; background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 8px; }
+.skip:focus { left: 8px; }
+.hdr-mid { justify-self: center; color: var(--ink-2); font-size: 14px; text-transform: uppercase; letter-spacing: .08em; }
+.hdr nav a[aria-current="page"]::after { transform: scaleX(1); }
+@media (max-width: 900px) { .hdr-mid { display: none; } }
+.site-foot { margin-top: 96px; padding: 28px 0 40px; border-top: 1.5px solid var(--ink); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.site-foot p { margin: 0; } .site-foot .mono { color: var(--ink-2); font-size: 14px; }
+.kicker { font: 500 15px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ecg-deep); margin: 0 0 14px; }
+.sheet { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 4px; box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 18px 50px -30px rgb(60 20 20 / .35); }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px; font: 600 18px/1 var(--serif); text-decoration: none; border: 2px solid var(--ink); cursor: pointer; }
+.btn.solid { background: var(--ink); color: var(--paper); } .btn.line { background: var(--paper); color: var(--ink); }
+.btn.red { background: var(--ecg); border-color: var(--ecg); color: #fff; }
+.btn svg { width: 18px; height: 18px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 500 14px/1 var(--mono); padding: 7px 10px; border-radius: 999px; border: 1px solid rgb(17 18 22 / .25); background: var(--paper); white-space: nowrap; }
+.site .hdr { grid-template-columns: auto 1fr auto; }
+.site .hdr-mid { justify-self: center; }
+@media (max-width: 1500px) { .site .hdr-mid { visibility: hidden; } }
+.hdr .who { display: inline-block; padding: 12px 0; }

@@ -1,0 +1,12 @@
+---
+import Site from "../../../layouts/Site.astro";
+import "../../../styles/visits.css";
+import DeskApp from "../../../components/visits/DeskApp";
+---
+<Site title="Desk" description="Private desk for Dr. Mittal's Ajmer visits." active="visits" noindex>
+  <div class="wrap visits">
+    <p class="kicker">Private</p>
+    <h1>Dr. Mittal's desk</h1>
+    <DeskApp client:only="react" />
+  </div>
+</Site>

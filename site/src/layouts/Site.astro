@@ -1,0 +1,55 @@
+---
+// Shared shell for every page except the home showpiece: header, Calm mode, footer.
+import "../components/p1/fonts.css";
+import "../components/p1/p1.css";
+import "../styles/site.css";
+import SeoHead from "../components/seo/SeoHead.astro";
+import MobileMenu from "../components/MobileMenu.astro";
+import * as S from "../lib/seo";
+interface Props { title: string; description: string; active?: "lessons" | "research" | "about" | "books" | "visits" | "heart"; jsonLd?: Record<string, unknown>[]; type?: "website" | "article" | "profile" | "book"; crumbs?: { name: string; path: string }[]; noindex?: boolean }
+const { title, description, active, jsonLd = [], type = "website", crumbs, noindex = false } = Astro.props;
+const ld = crumbs ? [...jsonLd, S.breadcrumbs([{ name: "Home", path: "/" }, ...crumbs])] : jsonLd;
+const nav = [
+  { href: "/about/", label: "About", key: "about" },
+  { href: "/research/", label: "Research", key: "research" },
+  { href: "/books/", label: "Books", key: "books" },
+  { href: "/lessons/", label: "Lessons", key: "lessons" },
+  { href: "/heart/", label: "Heart", key: "heart" },
+  { href: "/visits/", label: "Visits", key: "visits" },
+];
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <SeoHead rawTitle title={title} description={description} canonicalPath={Astro.url.pathname} type={type} jsonLd={ld} noindex={noindex} />
+  <link rel="preload" href="/fonts/brygada-1918-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script is:inline>
+    // Calm mode before first paint: no motion for anyone who asked for it
+    (function () { var s = localStorage.getItem("calm");
+      if (s === "1" || (s === null && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.dataset.calm = "1"; })();
+  </script>
+  <slot name="head" />
+</head>
+<body class="site">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="hdr scrolled">
+    <a class="who" href="/">Dr. S.R. Mittal</a>
+    <span class="hdr-mid mono">Cardiology Lessons</span>
+    <nav aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={active === n.key ? "page" : undefined}>{n.label}</a>)}
+      <button class="calm" id="calm" aria-pressed="false" title="Stop all motion">Calm</button>
+      <MobileMenu />
+    </nav>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-foot wrap">
+    <p>Free to read, always. Written by Dr. S.R. Mittal.</p>
+    <p class="mono">Lessons teach physiology and do not replace the treating doctor's judgement.</p>
+  </footer>
+  <script>
+    import { calmUi } from "../lib/calm";
+    calmUi(document.getElementById("calm") as HTMLButtonElement, () => location.reload());
+  </script>
+  {import.meta.env.DEV && <script is:inline src="/review/comments.js" defer></script>}
+</body>
+</html>

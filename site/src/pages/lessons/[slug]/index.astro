@@ -1,0 +1,57 @@
+---
+import Site from "../../../layouts/Site.astro";
+import "../../../styles/lesson.css";
+import "../../../styles/reader.css";
+import * as S from "../../../lib/seo";
+import { listLessons, loadLesson } from "../../../lib/lesson";
+export function getStaticPaths() { return listLessons().map((L) => ({ params: { slug: L.slug } })); }
+const L = loadLesson(Astro.params.slug!);
+const arrow = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>`;
+const first = L.chapters[0], base = `/lessons/${L.slug}/`;
+const linput = { slug: L.slug, title: L.meta.title, summary: L.meta.summary, lastReviewed: L.meta.lastReviewed, readingMinutes: L.minutes, topic: S.TOPICS[L.slug],
+  chapters: L.chapters.map((c) => ({ name: `${c.n}. ${c.title}`, path: `${base}${c.slug}/` })), references: L.refs.map((r) => r.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")) };
+---
+<Site title={`${L.meta.title} | Dr. S.R. Mittal`} description={L.meta.summary} active="lessons" type="article" jsonLd={[S.lesson(linput)]} crumbs={[{ name: "Lessons", path: "/lessons/" }, { name: L.meta.title, path: base }]}>
+  <div class="wrap ov" data-lesson={L.slug}>
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/lessons/">Cardiology Lessons</a> <span>/</span> <span>{L.meta.title}</span></nav>
+    <header class="ov-head">
+      <div>
+        <p class="kicker">Lesson {L.meta.lessonNo} · {L.minutes} minutes in {L.chapters.length} chapters</p>
+        <h1>{L.meta.title}</h1>
+        <p class="ov-sub">{L.meta.subtitle}</p>
+        <p class="byline">By <b>{L.meta.author}</b>{L.meta.status && <span class="status">{L.meta.status}</span>}</p>
+        <div class="feat-ctas">
+          <a class="btn solid" id="cta" href={`${first.slug}/`}>Start with chapter 1 <Fragment set:html={arrow} /></a>
+          <a class="btn line" href={`${L.chapters.find((c) => c.kind === "quiz")?.slug}/`}>Test yourself first</a>
+        </div>
+      </div>
+      <div class="ov-art sheet" aria-hidden="true"><canvas data-live={L.meta.liveEcg || "norm:II"}></canvas><span class="ov-art-l mono">Lead {(L.meta.liveEcg || "norm:II").split(":")[1].replace("AVR", "aVR")} · {(L.meta.liveEcg || "").startsWith("imi") ? "inferior infarction" : "normal rhythm"} · real recording</span></div>
+    </header>
+    <div class="ov-grid">
+      <section class="ov-main">
+        <h2>After this lesson you can</h2>
+        <ol class="outcomes">{L.outcomes.map((o) => <li set:html={o} />)}</ol>
+        <h2>Chapters</h2>
+        <ol class="chap-list">
+          {L.chapters.map((c) => (
+            <li><a href={`${c.slug}/`} data-ch={c.slug}>
+              <span class="cl-n">{c.n}</span>
+              <span class="cl-t">{c.title}<small>{c.sections.map((s) => s.title).join(" · ")}</small></span>
+              <span class="cl-m mono">{c.minutes} min{c.figures.length ? ` · ${c.figures.length} fig` : ""}</span>
+              <span class="cl-done" aria-label="Read" hidden>✓</span>
+            </a></li>))}
+        </ol>
+      </section>
+      <aside class="ov-side">
+        <div class="sheet ov-note" set:html={L.introHtml} />
+      </aside>
+    </div>
+  </div>
+  <script>
+    import "../../../components/lesson/liveEcg";
+    const root = document.querySelector<HTMLElement>("[data-lesson]")!, key = "lesson:" + root.dataset.lesson;
+    const st = JSON.parse(localStorage.getItem(key) || "{}") as { read?: string[]; last?: string };
+    for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-ch]")) if (st.read?.includes(a.dataset.ch!)) a.querySelector<HTMLElement>(".cl-done")!.hidden = false;
+    if (st.last) { const cta = document.getElementById("cta") as HTMLAnchorElement; cta.href = st.last + "/"; cta.firstChild!.textContent = "Continue where you stopped "; }
+  </script>
+</Site>

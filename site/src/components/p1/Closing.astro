@@ -1,0 +1,34 @@
+---
+const honours = [
+  ["2005", "Dr. B.C. Roy National Award", "Presented by the President of India, 2008"],
+  ["2008–09", "Gen. Amir Chand Oration", "National Academy of Medical Sciences"],
+  ["2002", "Fellow", "National Academy of Medical Sciences"],
+  ["1997", "President", "Indian Society of Electrocardiology"],
+];
+---
+<section class="closing" id="closing" aria-labelledby="books-h">
+  <div class="wrap closing-grid">
+    <div class="book">
+      <h2 id="books-h">Books</h2>
+      <article class="volume">
+        <p class="vt">Insights into Electrocardiograms with MCQs</p>
+        <p class="vm">Springer, 2023. Chapter, concept, tracing, summary, questions: his way of teaching, bound.</p>
+      </article>
+      <article class="volume next">
+        <p class="vt">Insights in Exercise Electrocardiography Testing</p>
+        <p class="vm">In preparation. It will be published here, free to read.</p>
+      </article>
+      <a class="more-link" href="/books/">About the books →</a>
+    </div>
+    <div class="honours">
+      <h2>Honours</h2>
+      <a class="more-link" href="/about/#hon-h">All honours and his career →</a>
+      <dl>{honours.map(([y, t, s]) => (<div class="hon"><dt class="mono">{y}</dt><dd><b>{t}</b><span>{s}</span></dd></div>))}</dl>
+    </div>
+    <div class="visits">
+      <h2>Where he consults</h2>
+      <p>Saket Hospital, Jaipur. He also visits Ajmer; see when he is there next and request a time.</p>
+      <a class="more-link" href="/visits/">His visits and appointments →</a>
+    </div>
+  </div>
+</section>
