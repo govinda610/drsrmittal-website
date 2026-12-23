@@ -1,3 +1,4 @@
+import { mountCareerStrip, type Strip } from "./careerStrip";
 // Research library: search + facets + sort, 25 at a time. All rows are in the HTML (readable without JS, crawlable).
 const list = document.getElementById("papers")!, rows = [...list.querySelectorAll<HTMLLIElement>(".pp")];
 const q = document.getElementById("rq") as HTMLInputElement, sort = document.getElementById("rsort") as HTMLSelectElement;
@@ -22,7 +23,7 @@ function apply(resetPage = true) {
   n.innerHTML = `<b>${match}</b> publication${match === 1 ? "" : "s"}${year ? ` from ${year}` : ""}`;
   more.hidden = match <= limit; more.textContent = `Show ${Math.min(PAGE, match - limit)} more (${match - limit} left)`;
   clear.hidden = !(words.length || year || Object.keys(f).length);
-  document.querySelectorAll<HTMLButtonElement>(".rs-hits button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.year === year)));
+  strip?.select(year ? +year : null);
 }
 q.addEventListener("input", () => apply());
 sort.addEventListener("change", () => apply());
@@ -30,9 +31,13 @@ more.addEventListener("click", () => { limit += PAGE; apply(false); });
 facetBtns.forEach((b) => b.addEventListener("click", () => { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); apply(); }));
 clear.addEventListener("click", () => { q.value = ""; year = null; facetBtns.forEach((b) => b.setAttribute("aria-pressed", "false")); apply(); });
 const go = () => document.getElementById("library")!.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-document.querySelectorAll<HTMLButtonElement>(".rs-hits button").forEach((b) => b.addEventListener("click", () => {
-  const again = year === b.dataset.year; year = again ? null : b.dataset.year!; // a second tap on the same year clears it
-  apply(); if (!again) go(); }));
+// The career strip picks a year (tap it again, or Esc, to clear); the list below follows.
+let strip: Strip | null = null;
+const stripHost = document.getElementById("career-strip");
+if (stripHost) fetch("/data/publications.json").then((r) => r.json()).then((pubs) => {
+  strip = mountCareerStrip(stripHost, pubs, (y) => { year = y === null ? null : String(y); apply(); });
+  strip.select(year ? +year : null);
+});
 document.querySelectorAll<HTMLButtonElement>("button[data-theme]").forEach((b) => b.addEventListener("click", () => {
   facetBtns.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.f === "theme" && x.dataset.v === b.dataset.theme))); year = null; apply(); go(); }));
 apply();

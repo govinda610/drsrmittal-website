@@ -8,10 +8,7 @@ const label: Record<string, string> = { "exercise/treadmill ECG": "Exercise ECG"
     <p>More than 470 papers, 250 of them on the electrocardiogram. The <b id="res-n">276</b> that can be traced in the indexes are listed here; each year of his work is drawn as one heartbeat, as tall as that year's output. <a class="more-link" href="/research/">Open the full research library →</a></p>
   </div>
   <div class="wrap">
-    <div class="rhythm-wrap">
-      <canvas id="pub-rhythm" role="img" aria-label="Publications per year, 1970 to 2024, drawn as an ECG"></canvas>
-      <div class="pub-tip mono" id="pub-tip" hidden></div>
-    </div>
+    <div class="rhythm-wrap" id="home-strip"><p class="mono">Papers per year, 1969 to 2024. Loading the chart…</p></div>
     <div class="res-controls">
       <div class="chips" role="group" aria-label="Filter by topic">
         {topics.map((t, i) => <button class="chip" data-topic={t} aria-pressed={i === 0 ? "true" : "false"}>{label[t] ?? t}<span class="cnt"></span></button>)}

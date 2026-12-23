@@ -2,7 +2,7 @@
 console errors, failed requests and sideways scrolling. Run: <venv python> scripts/qa_sweep.py"""
 import glob, os, json
 from playwright.sync_api import sync_playwright
-B = "http://localhost:4321"
+B = os.environ.get("BASE", "http://localhost:4321")   # BASE=https://drsrmittal.pages.dev to test the live site
 pages = ["/", "/lessons/", "/heart/", "/research/", "/about/", "/books/", "/visits/", "/visits/status/"]
 here = os.path.dirname(os.path.abspath(__file__))
 pages += ["/lessons/" + os.path.basename(f)[:-3] + "/" for f in glob.glob(os.path.join(here, "../src/content/lessons/*.md"))]

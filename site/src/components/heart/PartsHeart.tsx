@@ -11,7 +11,7 @@ const CLIP_MM = 74; // pulmonary veins and the IVC run on into the lungs and abd
 
 function Model({ hidden, see, explode, picked, onPick, onHover }: { hidden: Set<string>; see: boolean; explode: number; picked: string | null;
   onPick: (n: string) => void; onHover: (n: string | null) => void }) {
-  const { scene } = useGLTF("/models/heart-parts/heart-parts.glb");
+  const { scene } = useGLTF("/models/heart-parts/heart-parts.glb", false, false); // no Draco/meshopt: the model is uncompressed, and the decoders need WebAssembly, which the site's security policy blocks
   const { root, parts } = useMemo(() => {
     const root = new THREE.Group(), s = scene.clone(true), parts: Part[] = [];
     const groupOf = (name: string): GroupKey => (/atrium|ventricle$/i.test(name) ? "chamber" : /septum/i.test(name) ? "septum" : /valve/i.test(name) ? "valve"

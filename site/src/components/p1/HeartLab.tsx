@@ -42,7 +42,7 @@ const apexwardOf = (h: number) => Math.min(1, Math.max(0, (0.3 - h) / 1.15));
 let TRIS = new Float32Array(0); // triangle corners in normalised heart space (x,y,z * 3 per triangle), for the slice contour
 
 function HeartMesh({ look, onPick, onHover, onReady }: { look: Look; onPick: (k: string) => void; onHover: (k: string | null) => void; onReady: () => void }) {
-  const { scene } = useGLTF("/models/heart/heart.gltf");
+  const { scene } = useGLTF("/models/heart/heart.gltf", false, false); // uncompressed model: no Draco/meshopt decoders (they need WebAssembly, blocked by our CSP)
   const group = useMemo(() => {
     const s = scene.clone(true), box = new THREE.Box3().setFromObject(s), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
     const g = new THREE.Group(); s.position.sub(c); g.add(s); g.scale.setScalar(2.4 / size.y); g.updateMatrixWorld(true);
@@ -152,8 +152,18 @@ function Slice({ h, occluded }: { h: number; occluded: boolean }) {
 }
 
 function CameraRig({ slice, timeline, view }: { slice: boolean; timeline: boolean; view: [number, number, number] | null }) {
-  const { camera, controls } = useThree() as any; const goal = useRef<THREE.Vector3 | null>(null);
-  useEffect(() => { goal.current = slice ? new THREE.Vector3(0.48, 4.3, 4.1) : view ? new THREE.Vector3(...view) : timeline ? new THREE.Vector3(0, 0.2, 7.3) : new THREE.Vector3(0, 0.2, 6.4); }, [slice, timeline, view]);
+  // Glides the camera to a set view when the slice, timeline or tour view changes. It must never fight the reader:
+  // any drag cancels the glide, and nothing runs on first mount (the camera already starts at the front view).
+  // (Before: the first glide could never finish while auto-rotate nudged the camera, so it pulled every drag back.)
+  const { camera, controls } = useThree() as any; const goal = useRef<THREE.Vector3 | null>(null), mounted = useRef(false);
+  useEffect(() => {
+    if (!mounted.current) { mounted.current = true; return; }
+    goal.current = slice ? new THREE.Vector3(0.48, 4.3, 4.1) : view ? new THREE.Vector3(...view) : timeline ? new THREE.Vector3(0, 0.2, 7.3) : new THREE.Vector3(0, 0.2, 6.4);
+  }, [slice, timeline, view]);
+  useEffect(() => {
+    if (!controls) return; const stop = () => { goal.current = null; };
+    controls.addEventListener("start", stop); return () => controls.removeEventListener("start", stop);
+  }, [controls]);
   useFrame(() => { if (!goal.current) return; camera.position.lerp(goal.current, 0.08); controls?.update?.();
     if (camera.position.distanceTo(goal.current) < 0.02) goal.current = null; });
   return null;
@@ -282,7 +292,7 @@ export default function HeartLab() {
   // mount the WebGL canvas only when the lab is near the screen (saves memory on phones, Safari especially)
   const box = useRef<HTMLDivElement>(null), [near, setNear] = useState(false);
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "600px 0px" });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "1600px 0px" });
     io.observe(box.current!); return () => io.disconnect();
   }, []);
   const part = PARTS.find((p) => p.key === picked);
@@ -321,7 +331,7 @@ export default function HeartLab() {
         <OrbitControls ref={controls} makeDefault enablePan enableZoom minDistance={3.2} maxDistance={10} rotateSpeed={0.8}
           onStart={() => setTouched(true)} autoRotate={!calm() && !touched && !picked && !hover} autoRotateSpeed={0.6} />
       </Canvas>}
-      {!near && <p className="hl-load">Loading the heart…</p>}
+      {!ready && <p className="hl-load" role="status">Loading the heart…</p>}
       <div className="hl-tags" aria-hidden="true">
         {labels && PARTS.map((p) => <span key={p.key} ref={(el) => { tags.current[p.key] = el; }} className="hl-label" style={{ opacity: 0 }}>{p.name}</span>)}
         {occluded && <span ref={(el) => { tags.current.O = el; }} className="hl-o" style={{ opacity: 0 }}>O</span>}

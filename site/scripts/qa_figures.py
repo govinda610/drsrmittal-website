@@ -1,9 +1,9 @@
 """Open every lesson chapter, click every button / move every slider in every figure, answer the quiz;
 report page errors, figures that fail to mount, and NaN/undefined in figure text.
 Run: <venv python> scripts/qa_figures.py [webkit|chrome] [d|m]"""
-import sys
+import os, sys
 from playwright.sync_api import sync_playwright
-B = "http://localhost:4321"
+B = os.environ.get("BASE", "http://localhost:4321")
 eng = sys.argv[1] if len(sys.argv) > 1 else "webkit"; vp = sys.argv[2] if len(sys.argv) > 2 else "d"
 SET = "(e,v)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,v);e.dispatchEvent(new Event('input',{bubbles:true}))}"
 with sync_playwright() as p:

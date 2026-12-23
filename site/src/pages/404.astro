@@ -1,0 +1,17 @@
+---
+// Cloudflare Pages serves this with status 404 for any address that does not exist
+// (without it, Pages answers every unknown address with the home page and status 200).
+import Site from "../layouts/Site.astro";
+---
+<Site title="Page not found" description="This page does not exist on Dr. S.R. Mittal's website." noindex>
+  <section class="wrap" style="padding: 12vh 0 16vh; max-width: 760px;">
+    <p class="kicker">Not found</p>
+    <h1 style="font: 500 clamp(40px, 5vw, 72px)/1.05 var(--serif-display); margin: 0 0 20px;">This page is not here.</h1>
+    <p>The address may have changed, or it may have been typed slightly wrong.</p>
+    <p style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px;">
+      <a class="btn solid" href="/">Home</a>
+      <a class="btn line" href="/lessons/">Cardiology Lessons</a>
+      <a class="btn line" href="/about/">About Dr. Mittal</a>
+    </p>
+  </section>
+</Site>

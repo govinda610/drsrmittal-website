@@ -1,0 +1,9 @@
+# Cloudflare Pages project for the site. Deploy: npm run deploy  (see src/server/visits/README.md)
+name = "drsrmittal"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"                 # functions/api/visits uses env.DB
+database_name = "dada-visits"
+database_id = "e6bbc927-9099-494f-8479-1ee87c5a3791"

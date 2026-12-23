@@ -13,7 +13,7 @@ Indian cardiologist and teacher of electrocardiography. DM Cardiology (PGIMER Ch
 ## Author
 - [About Dr. S.R. Mittal](https://drsrmittal.com/about/): credentials, career, awards, contact
 - [Books](https://drsrmittal.com/books/): "Insights into Electrocardiograms with MCQs" (Springer Singapore, 2023), DOI 10.1007/978-981-99-0127-2
-- [Research library](https://drsrmittal.com/research/): 0 publications; main themes: 
+- [Research library](https://drsrmittal.com/research/): 276 publications; main themes: ECG / arrhythmia (43), right heart / pulmonary (28), exercise/treadmill ECG (27), RV infarction (27), echocardiography (17), coronary / MI (15), case report (10), hypertension (7), esophageal ECG (5), coronary microvascular (4), pericardial disease (4), cardiomyopathy (3), rheumatic heart disease (3)
 - [Where he consults](https://drsrmittal.com/visits/)
 
 ## Optional
