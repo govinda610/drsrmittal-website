@@ -33,11 +33,12 @@ function inlineScriptHashes(dist) {
 export function headersFile(hashes) {
   const csp = [
     "default-src 'self'",
-    `script-src 'self' ${hashes.join(" ")}`,
+    // Cloudflare Web Analytics (cookieless visitor counts) is injected by Cloudflare on the real domain
+    `script-src 'self' ${hashes.join(" ")} https://static.cloudflareinsights.com`,
     "style-src 'self' 'unsafe-inline'",          // inline styles only; scripts stay hash-locked
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    "connect-src 'self'",
+    "connect-src 'self' https://cloudflareinsights.com",
     "media-src 'self'",
     "worker-src 'self' blob:",
     "object-src 'none'",
